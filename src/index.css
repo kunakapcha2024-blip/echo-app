@@ -1,0 +1,142 @@
+@import url('https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Space+Grotesk:wght@300..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Outfit:wght@100..900&family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=DotGothic16&family=Kalam:wght@300;400;700&family=Rozha+One&family=Martel:wght@200;300;400;700;800;900&family=Hind:wght@300;400;500;600;700&family=Poppins:wght@100;200;300;400;500;600;700;800;900&family=Amita:wght@400;700&family=Gotu&family=Modak&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-display: "Space Grotesk", "Inter", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-typewriter: "Courier Prime", monospace, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-serif-designer: "Playfair Display", serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-outfit: "Outfit", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-cormorant: "Cormorant Garamond", serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-pixel: "DotGothic16", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-kalam: "Kalam", cursive;
+  --font-rozha: "Rozha One", serif;
+  --font-martel: "Martel", serif;
+  --font-hind: "Hind", sans-serif;
+  --font-poppins: "Poppins", sans-serif;
+  --font-amita: "Amita", cursive;
+  --font-gotu: "Gotu", sans-serif;
+  --font-modak: "Modak", system-ui;
+}
+
+@layer base {
+  body {
+    @apply bg-[#0A0A0A] text-zinc-100 transition-colors duration-500;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+@layer utilities {
+  .font-typewriter {
+    font-family: var(--font-typewriter);
+  }
+  .font-serif-designer {
+    font-family: var(--font-serif-designer);
+  }
+  .font-outfit {
+    font-family: var(--font-outfit);
+  }
+  .font-cormorant {
+    font-family: var(--font-cormorant);
+  }
+  .font-pixel {
+    font-family: var(--font-pixel);
+  }
+  .font-kalam {
+    font-family: var(--font-kalam);
+  }
+  .font-rozha {
+    font-family: var(--font-rozha);
+  }
+  .font-martel {
+    font-family: var(--font-martel);
+  }
+  .font-hind {
+    font-family: var(--font-hind);
+  }
+  .font-poppins {
+    font-family: var(--font-poppins);
+  }
+  .font-amita {
+    font-family: var(--font-amita);
+  }
+  .font-gotu {
+    font-family: var(--font-gotu);
+  }
+  .font-modak {
+    font-family: var(--font-modak);
+  }
+}
+
+/* Hide scrollbar for background */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes echo-drift {
+  from { transform: translateY(110vh); }
+  to { transform: translateY(-110vh); }
+}
+
+.echo-drift-animation {
+  animation: echo-drift var(--drift-duration) linear var(--drift-delay) infinite;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  perspective: 1000px;
+  -webkit-perspective: 1000px;
+}
+
+@keyframes echo-vortex {
+  0% { 
+    transform: rotate(var(--vortex-start-angle)) translate(85vh) rotate(calc(-1 * var(--vortex-start-angle))) translateZ(0); 
+    opacity: 0;
+    scale: 1.8;
+  }
+  15% { opacity: 0.9; }
+  85% { opacity: 0.3; }
+  100% { 
+    transform: rotate(calc(var(--vortex-start-angle) + 1080deg)) translate(0) rotate(calc(-1 * (var(--vortex-start-angle) + 1080deg))) translateZ(0); 
+    opacity: 0;
+    scale: 0.05;
+  }
+}
+
+.echo-vortex-animation {
+  animation: echo-vortex var(--drift-duration) linear var(--drift-delay) infinite;
+  left: 50% !important;
+  top: 50% !important;
+  margin-left: -50px;
+  margin-top: -20px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  perspective: 1000px;
+  -webkit-perspective: 1000px;
+}
+
+@keyframes wormhole-pulse {
+  0% { transform: translate(-50%, -50%) scale(1); opacity: 0.2; }
+  50% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.4; }
+  100% { transform: translate(-50%, -50%) scale(1); opacity: 0.2; }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 12s linear infinite;
+}
+
+@keyframes spin-slow-reverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+.animate-spin-slow-reverse {
+  animation: spin-slow-reverse 20s linear infinite;
+}

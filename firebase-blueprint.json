@@ -1,0 +1,26 @@
+{
+  "entities": {
+    "Echo": {
+      "title": "Echo",
+      "description": "An anonymous thought shared in the chamber",
+      "type": "object",
+      "properties": {
+        "text": { "type": "string", "description": "The text content of the echo" },
+        "color": { "type": "string", "description": "The tailwind color class" },
+        "country": { "type": "string", "description": "Display name of the country" },
+        "countryCode": { "type": "string", "description": "ISO country code for the flag" },
+        "continent": { "type": "string", "description": "Continent name for filtering" },
+        "fontFamily": { "type": "string", "description": "Font family class" },
+        "createdAt": { "type": "integer", "format": "int64", "description": "Timestamp of creation" },
+        "isCensored": { "type": "boolean", "description": "Whether the post was censored" }
+      },
+      "required": ["text", "color", "country", "continent", "fontFamily", "createdAt"]
+    }
+  },
+  "firestore": {
+    "echoes": {
+      "schema": "Echo",
+      "description": "Collection of all public echoes"
+    }
+  }
+}

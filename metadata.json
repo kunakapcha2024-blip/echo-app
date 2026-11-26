@@ -1,0 +1,6 @@
+{
+  "name": "Echoes",
+  "description": "An anonymous, minimalist space where thoughts drift and loop in the background, shared in real-time with everyone. Messages fade after one week.",
+  "requestFramePermissions": ["fullscreen"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
